@@ -1,18 +1,19 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
-  import { makeMatrix, makeSvg, readLogo, renderCode, saveCode, shapes, type Shape } from './qr';
+  import brandIcon from './brand.svg?inline';
+  import { makeMatrix, makeSvg, readLogo, renderCode, saveCode, shapes, type ExportFormat, type Logo, type Shape } from './qr';
 
   const maxSize = 4096;
   const previewSize = { width: 288, height: 288 };
 
   let content = $state('https://example.com');
   let shape = $state<Shape>('Square');
-  let logo = $state<{ name: string; data: string }>();
+  let logo = $state<Logo & { name: string }>();
   let imageError = $state('');
   let exportError = $state('');
   let loadingImage = $state(false);
   let dragging = $state(false);
-  let savingPng = $state(false);
+  let saving = $state<ExportFormat>();
   let width = $state<number | undefined>(1024);
   let height = $state<number | undefined>(1024);
   let imageRequest = 0;
@@ -35,15 +36,15 @@
   const artwork = $derived.by(() => {
     if (!matrix) return undefined;
     try {
-      return renderCode(matrix, shape, logo?.data);
+      return renderCode(matrix, shape, logo);
     } catch {
       return null;
     }
   });
 
   const preview = $derived(artwork ? `data:image/svg+xml,${encodeURIComponent(makeSvg(artwork, previewSize))}` : '');
-  const minPngSize = $derived(artwork ? artwork.side * 2 : 0);
-  const pngTooSmall = $derived(dimensions && Math.min(dimensions.width, dimensions.height) < minPngSize);
+  const minRasterSize = $derived(artwork ? artwork.side * 2 : 0);
+  const rasterTooSmall = $derived(dimensions && Math.min(dimensions.width, dimensions.height) < minRasterSize);
 
   async function selectImage(file: File | undefined) {
     if (!file) return;
@@ -51,8 +52,8 @@
     imageError = '';
     loadingImage = true;
     try {
-      const data = await readLogo(file);
-      if (request === imageRequest) logo = { name: file.name, data };
+      const image = await readLogo(file);
+      if (request === imageRequest) logo = { name: file.name, ...image };
     } catch (error) {
       if (request === imageRequest) {
         imageError = error instanceof Error ? error.message : 'This image could not be opened.';
@@ -104,16 +105,16 @@
     void selectImage(file);
   }
 
-  async function download(format: 'svg' | 'png') {
-    if (!artwork || !dimensions || (format === 'png' && pngTooSmall)) return;
+  async function download(format: ExportFormat) {
+    if (!artwork || !dimensions || saving || (format !== 'svg' && rasterTooSmall)) return;
     exportError = '';
-    if (format === 'png') savingPng = true;
+    saving = format;
     try {
       await saveCode(artwork, dimensions, format);
     } catch {
       exportError = `The ${format.toUpperCase()} could not be saved. Try again.`;
     } finally {
-      if (format === 'png') savingPng = false;
+      saving = undefined;
     }
   }
 </script>
@@ -122,7 +123,7 @@
 
 <header class="topbar">
   <div class="shell topbar-inner">
-    <div class="wordmark"><span class="brand-icon"><Icon name="brand" size={21} /></span> QR Studio</div>
+    <div class="wordmark"><img class="brand-icon" src={brandIcon} width="33" height="33" alt="" /> QR Studio</div>
     <div class="privacy"><Icon name="lock" size={16} /> Runs in your browser</div>
   </div>
 </header>
@@ -188,7 +189,7 @@
           <img class="qr" src={preview} alt="Generated QR code" width="288" height="288" />
         {:else}
           <div class="empty-preview">
-            <Icon name="brand" size={40} />
+            <img src={brandIcon} width="40" height="40" alt="" />
             <p>{artwork === null ? 'Try shorter content to make room for the image.' : matrix === null ? 'Shorten the content to make a QR code.' : 'Enter content to make a QR code.'}</p>
           </div>
         {/if}
@@ -207,16 +208,19 @@
         </div>
         {#if !dimensions}
           <p class="error" id="size-error" role="alert">Enter a whole number from 1 to {maxSize.toLocaleString()} for each side.</p>
-        {:else if pngTooSmall}
-          <p class="error" role="status">For PNG, set both sides to at least {minPngSize} px for this code.</p>
+        {:else if rasterTooSmall}
+          <p class="error" role="status">For PNG and PDF, set both sides to at least {minRasterSize} px for this code.</p>
         {/if}
       </fieldset>
       <div class="download-bar">
-        <button type="button" class="download primary" disabled={!artwork || !dimensions || pngTooSmall || savingPng} onclick={() => download('png')}>
-          <Icon name="download" size={18} /> {savingPng ? 'Saving PNG…' : 'Download PNG'}
+        <button type="button" class="download primary" disabled={!artwork || !dimensions || rasterTooSmall || !!saving} onclick={() => download('png')}>
+          <Icon name="download" size={18} /> {saving === 'png' ? 'Saving PNG…' : 'Download PNG'}
         </button>
-        <button type="button" class="download secondary" disabled={!artwork || !dimensions} onclick={() => download('svg')}>
+        <button type="button" class="download secondary" disabled={!artwork || !dimensions || !!saving} onclick={() => download('svg')}>
           <Icon name="code" size={18} /> Download SVG
+        </button>
+        <button type="button" class="download secondary" disabled={!artwork || !dimensions || rasterTooSmall || !!saving} onclick={() => download('pdf')}>
+          <Icon name="document" size={18} /> {saving === 'pdf' ? 'Saving PDF…' : 'Download PDF'}
         </button>
       </div>
       {#if exportError}<p class="error" role="alert">{exportError}</p>{/if}

@@ -1,13 +1,11 @@
 <script lang="ts">
-  type Name = 'brand' | 'lock' | 'upload' | 'close' | 'download' | 'image' | 'code' | 'Square' | 'Rounded' | 'Dots' | 'Diamond';
+  type Name = 'lock' | 'upload' | 'close' | 'download' | 'image' | 'code' | 'document' | 'Square' | 'Rounded' | 'Dots' | 'Diamond';
 
   let { name, size = 20 }: { name: Name; size?: number } = $props();
 </script>
 
 <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  {#if name === 'brand'}
-    <path fill="currentColor" fill-rule="evenodd" d="M3 3h7v7H3V3Zm2 2v3h3V5H5Zm9-2h7v7h-7V3Zm2 2v3h3V5h-3ZM3 14h7v7H3v-7Zm2 2v3h3v-3H5Zm9-2h3v3h4v4h-3v-2h-2v2h-2v-7Zm5 0h2v2h-2v-2Z" clip-rule="evenodd" />
-  {:else if name === 'Square' || name === 'Rounded'}
+  {#if name === 'Square' || name === 'Rounded'}
     <g fill="currentColor">
       <rect x="3" y="3" width="7" height="7" rx={name === 'Rounded' ? 2.3 : 0} />
       <rect x="14" y="3" width="7" height="7" rx={name === 'Rounded' ? 2.3 : 0} />
@@ -32,6 +30,8 @@
         <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" />
       {:else if name === 'code'}
         <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" />
+      {:else if name === 'document'}
+        <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10l-7-7Z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/>
       {/if}
     </g>
   {/if}

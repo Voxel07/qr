@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33">
+  <rect x=".5" y=".5" width="32" height="32" rx="7" fill="#fff" stroke="#d99b73"/>
+  <!-- Version 1 QR code encoding "QR Studio". -->
+  <path fill="#000" shape-rendering="crispEdges" d="
+    M6 6h7v1h-7zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h7v1h-7z
+    M6 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1z
+    M6 8h1v1h-1zM8 8h3v1h-3zM12 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h3v1h-3zM26 8h1v1h-1z
+    M6 9h1v1h-1zM8 9h3v1h-3zM12 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM20 9h1v1h-1zM22 9h3v1h-3zM26 9h1v1h-1z
+    M6 10h1v1h-1zM8 10h3v1h-3zM12 10h1v1h-1zM14 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h3v1h-3zM26 10h1v1h-1z
+    M6 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h1v1h-1zM26 11h1v1h-1z
+    M6 12h7v1h-7zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h7v1h-7z
+    M14 13h2v1h-2zM17 13h2v1h-2z
+    M6 14h1v1h-1zM10 14h1v1h-1zM12 14h3v1h-3zM16 14h2v1h-2zM19 14h5v1h-5zM26 14h1v1h-1z
+    M6 15h3v1h-3zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h4v1h-4zM22 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1z
+    M7 16h1v1h-1zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h4v1h-4z
+    M6 17h3v1h-3zM10 17h1v1h-1zM13 17h2v1h-2zM19 17h1v1h-1zM21 17h3v1h-3zM25 17h1v1h-1z
+    M9 18h4v1h-4zM16 18h1v1h-1zM18 18h2v1h-2zM21 18h1v1h-1zM25 18h2v1h-2z
+    M14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1z
+    M6 20h7v1h-7zM14 20h3v1h-3zM18 20h3v1h-3zM22 20h2v1h-2zM25 20h1v1h-1z
+    M6 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM22 21h1v1h-1zM25 21h1v1h-1z
+    M6 22h1v1h-1zM8 22h3v1h-3zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h3v1h-3zM23 22h3v1h-3z
+    M6 23h1v1h-1zM8 23h3v1h-3zM12 23h1v1h-1zM17 23h2v1h-2zM21 23h2v1h-2zM24 23h3v1h-3z
+    M6 24h1v1h-1zM8 24h3v1h-3zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1z
+    M6 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM19 25h4v1h-4z
+    M6 26h7v1h-7zM14 26h2v1h-2zM18 26h4v1h-4zM23 26h1v1h-1zM26 26h1v1h-1z
+  "/>
+</svg>

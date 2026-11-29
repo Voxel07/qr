@@ -5,6 +5,7 @@ services:
       - "127.0.0.1:8080:8080"
     read_only: true
     tmpfs:
+      # Nginx needs a writable location for its PID file and temporary directories.
       - /tmp:rw,noexec,nosuid,nodev,size=16m
     cap_drop:
       - ALL
